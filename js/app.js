@@ -15,6 +15,7 @@ import { QuickStripView } from "./visualize/quickStripView.js";
 import { MergePanelView } from "./visualize/mergePanelView.js";
 import { TimPanelView } from "./visualize/timPanelView.js";
 import { Animator } from "./visualize/animator.js";
+import { onThemeChange } from "./visualize/ink.js";
 import { setupAlgorithmTooltip } from "./ui/algorithmTooltip.js";
 import { SortPlayer, playbackDelay } from "./visualize/sortPlayer.js";
 import {
@@ -163,6 +164,8 @@ export function createApp() {
   let benchmarkSnapshot = null;
 
   const animator = new Animator();
+  // Light and dark mode: redraw the canvases in the new colours.
+  onThemeChange(() => animator.requestFrame());
   const sortPlayer = new SortPlayer();
   const tutorialPanel = new TutorialPanel();
   const reducedMotion = window.matchMedia(
